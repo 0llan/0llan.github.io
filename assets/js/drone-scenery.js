@@ -2,8 +2,8 @@
 (function () {
     'use strict';
     window.createDroneScenery = function (ctx, flight) {
-        const photos = [...new Set([...document.querySelectorAll('img[src]')]
-            .map(img => img.getAttribute('src')).filter(src => src.includes('images/portfolio/Tour_')))];
+        const tour = document.querySelectorAll('#gallery-view img[data-src^="images/portfolio/Tour_"]');
+        const photos = [...new Set(Array.from(tour, img => img.dataset.src))];
         const cache = new Map();
         function texture(index) {
             if (!photos.length) return null;

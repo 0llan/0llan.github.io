@@ -311,7 +311,7 @@
         ctx.restore();
     }
     function draw() {
-        if (!width || !height) return;
+        if (!visible || document.hidden || !width || !height) return;
         landscape(); scenery.structures(camera, width, height, PPM); drawGps(); drawDrone();
     }
     function tick(now) {

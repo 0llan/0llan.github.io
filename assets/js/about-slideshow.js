@@ -20,6 +20,7 @@
     }
     async function show(next, automatic = false) {
         const id = ++changeId;
+        if (!slides[next].hasAttribute('src')) slides[next].src = slides[next].dataset.src;
         try { await slides[next].decode(); } catch (_) { return false; }
         if (id !== changeId || (automatic && !canRotate())) return false;
         slides.forEach((slide, i) => {

@@ -349,6 +349,9 @@ a.has-external-icon:not(.paper-link):not(.profile-links a):not(.connect-links a)
 .carousel-inner > .item.active { display: flex; }
 .carousel-inner > .item > img { display: block; max-width: 100%; max-height: 76vh; margin: auto; object-fit: contain; }
 .carousel-caption { display: none; }
+.carousel-inner > .recorded-demo { flex-direction: column; gap: 14px; padding: 60px 0 44px; }
+.carousel-inner > .recorded-demo > img { margin: 0; max-height: 50vh; }
+.recorded-demo p { margin: 0; padding: 0 12px; color: #e2ebfa; text-align: center; font-size: 14px; }
 .carousel-control { position: absolute; top: 50%; z-index: 6; display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: rgba(10,20,38,.72); color: white; font-size: 0; transform: translateY(-50%); }
 .carousel-control:hover, .carousel-control:focus { color: white; background: var(--blue); }
 .carousel-control.left { left: 14px; }

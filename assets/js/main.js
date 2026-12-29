@@ -7,11 +7,19 @@
     var overviewToggles = document.querySelectorAll('[data-view="overview"]');
     var overviewLinks = document.querySelectorAll('.overview-link');
 
+    function loadGalleryImage(img) {
+        if (img && !img.hasAttribute('src')) img.src = img.dataset.src;
+    }
+
     function setView(view, updateHash) {
         var showGallery = view === 'gallery';
+        if (!showGallery) closeModal();
         overview.hidden = showGallery;
         gallery.hidden = !showGallery;
         document.body.classList.toggle('gallery-active', showGallery);
+        if (showGallery) {
+            gallery.querySelectorAll('.portfolio:not(.Tour) img[data-src]').forEach(loadGalleryImage);
+        }
 
         galleryToggles.forEach(function (button) {
             button.setAttribute('aria-selected', String(showGallery));
@@ -93,6 +101,7 @@
         var items = carouselItems(carousel);
         if (!items.length) return;
         var index = (nextIndex + items.length) % items.length;
+        loadGalleryImage(items[index].querySelector('img[data-src]'));
         items.forEach(function (item, itemIndex) {
             item.classList.toggle('active', itemIndex === index);
         });
